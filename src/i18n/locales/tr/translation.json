@@ -718,7 +718,18 @@
       "showMore": "Daha fazla göster",
       "showLess": "Daha az göster",
       "dropTitle": "Yazıya dökmek için bırakın",
-      "dropDescription": "Geçmiş'te görünecek."
+      "dropDescription": "Geçmiş'te görünecek.",
+      "edit": "Transkripsiyonu düzenle",
+      "saveEdit": "Kaydet",
+      "cancelEdit": "İptal",
+      "restoreOriginal": "Orijinali geri yükle",
+      "edited": "Düzenlendi",
+      "originalText": "Orijinal: {{text}}",
+      "editError": "Değişiklikler kaydedilemedi. Lütfen tekrar deneyin.",
+      "suggestWords": "Özel Kelimeler listesine ekle:",
+      "addWord": "\"{{word}}\" kelimesini Özel Kelimeler listesine ekle",
+      "addWordError": "\"{{word}}\" Özel Kelimeler listesine eklenemedi.",
+      "dismissSuggestions": "Önerileri kapat"
     },
     "debug": {
       "title": "Hata Ayıklama",

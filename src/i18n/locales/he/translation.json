@@ -718,7 +718,18 @@
       "showMore": "הצג עוד",
       "showLess": "הצג פחות",
       "dropTitle": "שחררו כדי לתמלל",
-      "dropDescription": "הוא יופיע בהיסטוריה."
+      "dropDescription": "הוא יופיע בהיסטוריה.",
+      "edit": "עריכת התמלול",
+      "saveEdit": "שמור",
+      "cancelEdit": "ביטול",
+      "restoreOriginal": "שחזר מקור",
+      "edited": "נערך",
+      "originalText": "מקור: {{text}}",
+      "editError": "לא ניתן לשמור את השינויים. נסה שוב.",
+      "suggestWords": "הוסף למילים מותאמות אישית:",
+      "addWord": "הוסף את \"{{word}}\" למילים מותאמות אישית",
+      "addWordError": "לא ניתן להוסיף את \"{{word}}\" למילים מותאמות אישית.",
+      "dismissSuggestions": "סגור הצעות"
     },
     "debug": {
       "title": "ניפוי שגיאות",

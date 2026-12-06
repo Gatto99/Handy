@@ -718,7 +718,18 @@
       "showMore": "Pokaż więcej",
       "showLess": "Pokaż mniej",
       "dropTitle": "Upuść, aby transkrybować",
-      "dropDescription": "Pojawi się w historii."
+      "dropDescription": "Pojawi się w historii.",
+      "edit": "Edytuj transkrypcję",
+      "saveEdit": "Zapisz",
+      "cancelEdit": "Anuluj",
+      "restoreOriginal": "Przywróć oryginał",
+      "edited": "Edytowano",
+      "originalText": "Oryginał: {{text}}",
+      "editError": "Nie udało się zapisać zmian. Spróbuj ponownie.",
+      "suggestWords": "Dodaj do listy Własne słowa:",
+      "addWord": "Dodaj „{{word}}” do listy Własne słowa",
+      "addWordError": "Nie udało się dodać „{{word}}” do listy Własne słowa.",
+      "dismissSuggestions": "Odrzuć sugestie"
     },
     "debug": {
       "title": "Debugowanie",

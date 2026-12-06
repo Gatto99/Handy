@@ -718,7 +718,18 @@
       "showMore": "显示更多",
       "showLess": "收起",
       "dropTitle": "拖放到此处进行转录",
-      "dropDescription": "它会出现在历史记录中。"
+      "dropDescription": "它会出现在历史记录中。",
+      "edit": "编辑转录",
+      "saveEdit": "保存",
+      "cancelEdit": "取消",
+      "restoreOriginal": "恢复原文",
+      "edited": "已编辑",
+      "originalText": "原文：{{text}}",
+      "editError": "无法保存更改，请重试。",
+      "suggestWords": "添加到自定义词汇：",
+      "addWord": "将“{{word}}”添加到自定义词汇",
+      "addWordError": "无法将“{{word}}”添加到自定义词汇。",
+      "dismissSuggestions": "忽略建议"
     },
     "debug": {
       "title": "调试",

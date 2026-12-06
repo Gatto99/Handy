@@ -718,7 +718,18 @@
       "showMore": "Meer tonen",
       "showLess": "Minder tonen",
       "dropTitle": "Loslaten om te transcriberen",
-      "dropDescription": "Het verschijnt in de geschiedenis."
+      "dropDescription": "Het verschijnt in de geschiedenis.",
+      "edit": "Transcriptie bewerken",
+      "saveEdit": "Opslaan",
+      "cancelEdit": "Annuleren",
+      "restoreOriginal": "Origineel herstellen",
+      "edited": "Bewerkt",
+      "originalText": "Origineel: {{text}}",
+      "editError": "Je wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
+      "suggestWords": "Toevoegen aan Eigen woordenlijst:",
+      "addWord": "\"{{word}}\" toevoegen aan Eigen woordenlijst",
+      "addWordError": "\"{{word}}\" kon niet worden toegevoegd aan Eigen woordenlijst.",
+      "dismissSuggestions": "Suggesties sluiten"
     },
     "debug": {
       "title": "Probleemoplossing",

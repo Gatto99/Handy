@@ -3,6 +3,10 @@ import { useTranslation } from "react-i18next";
 import { notify } from "@/stores/noticeStore";
 import { useSettings } from "../../hooks/useSettings";
 import { isComposingKeyEvent } from "../../lib/utils/keyboard";
+import {
+  MAX_CUSTOM_WORD_LENGTH,
+  normalizeCustomWord,
+} from "../../lib/dictionarySuggestions";
 import { Input } from "../ui/Input";
 import { Button } from "../ui/Button";
 import { SettingContainer } from "../ui/SettingContainer";
@@ -11,12 +15,6 @@ interface CustomWordsProps {
   descriptionMode?: "inline" | "tooltip";
   grouped?: boolean;
 }
-
-const normalizeCustomWord = (word: string) =>
-  word
-    .replace(/[<>"']/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
 
 export const CustomWords: React.FC<CustomWordsProps> = React.memo(
   ({ descriptionMode = "tooltip", grouped = false }) => {
@@ -27,7 +25,7 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
     const normalizedWord = normalizeCustomWord(newWord);
 
     const handleAddWord = () => {
-      if (normalizedWord && normalizedWord.length <= 50) {
+      if (normalizedWord && normalizedWord.length <= MAX_CUSTOM_WORD_LENGTH) {
         if (customWords.includes(normalizedWord)) {
           notify({
             title: t("settings.advanced.customWords.duplicate", {
@@ -79,7 +77,7 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
               onClick={handleAddWord}
               disabled={
                 !normalizedWord ||
-                normalizedWord.length > 50 ||
+                normalizedWord.length > MAX_CUSTOM_WORD_LENGTH ||
                 isUpdating("custom_words")
               }
               variant="primary"

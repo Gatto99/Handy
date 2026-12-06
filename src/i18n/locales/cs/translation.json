@@ -718,7 +718,18 @@
       "showMore": "Zobrazit více",
       "showLess": "Zobrazit méně",
       "dropTitle": "Pusťte pro přepis",
-      "dropDescription": "Zobrazí se v historii."
+      "dropDescription": "Zobrazí se v historii.",
+      "edit": "Upravit přepis",
+      "saveEdit": "Uložit",
+      "cancelEdit": "Zrušit",
+      "restoreOriginal": "Obnovit původní",
+      "edited": "Upraveno",
+      "originalText": "Původní: {{text}}",
+      "editError": "Změny se nepodařilo uložit. Zkuste to znovu.",
+      "suggestWords": "Přidat do seznamu Vlastní slova:",
+      "addWord": "Přidat „{{word}}“ do seznamu Vlastní slova",
+      "addWordError": "„{{word}}“ se nepodařilo přidat do seznamu Vlastní slova.",
+      "dismissSuggestions": "Zavřít návrhy"
     },
     "debug": {
       "title": "Ladění",

@@ -718,7 +718,18 @@
       "showMore": "Mostrar más",
       "showLess": "Mostrar menos",
       "dropTitle": "Suelta para transcribir",
-      "dropDescription": "Aparecerá en el historial."
+      "dropDescription": "Aparecerá en el historial.",
+      "edit": "Editar transcripción",
+      "saveEdit": "Guardar",
+      "cancelEdit": "Cancelar",
+      "restoreOriginal": "Restaurar original",
+      "edited": "Editada",
+      "originalText": "Original: {{text}}",
+      "editError": "No se pudieron guardar los cambios. Inténtalo de nuevo.",
+      "suggestWords": "Añadir a Palabras personalizadas:",
+      "addWord": "Añadir \"{{word}}\" a Palabras personalizadas",
+      "addWordError": "No se pudo añadir \"{{word}}\" a Palabras personalizadas.",
+      "dismissSuggestions": "Descartar sugerencias"
     },
     "debug": {
       "title": "Depuración",

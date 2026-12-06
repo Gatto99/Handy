@@ -718,7 +718,18 @@
       "showMore": "もっと見る",
       "showLess": "閉じる",
       "dropTitle": "ドロップして文字起こし",
-      "dropDescription": "履歴に表示されます。"
+      "dropDescription": "履歴に表示されます。",
+      "edit": "文字起こしを編集",
+      "saveEdit": "保存",
+      "cancelEdit": "キャンセル",
+      "restoreOriginal": "元に戻す",
+      "edited": "編集済み",
+      "originalText": "元のテキスト: {{text}}",
+      "editError": "変更を保存できませんでした。もう一度お試しください。",
+      "suggestWords": "カスタム単語に追加:",
+      "addWord": "「{{word}}」をカスタム単語に追加",
+      "addWordError": "「{{word}}」をカスタム単語に追加できませんでした。",
+      "dismissSuggestions": "候補を閉じる"
     },
     "debug": {
       "title": "デバッグ",

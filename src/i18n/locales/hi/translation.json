@@ -718,7 +718,18 @@
       "showMore": "और दिखाएँ",
       "showLess": "कम दिखाएँ",
       "dropTitle": "ट्रांसक्राइब करने के लिए छोड़ें",
-      "dropDescription": "यह इतिहास में दिखाई देगा।"
+      "dropDescription": "यह इतिहास में दिखाई देगा।",
+      "edit": "ट्रांसक्रिप्शन संपादित करें",
+      "saveEdit": "सहेजें",
+      "cancelEdit": "रद्द करें",
+      "restoreOriginal": "मूल पुनर्स्थापित करें",
+      "edited": "संपादित",
+      "originalText": "मूल: {{text}}",
+      "editError": "आपके बदलाव सहेजे नहीं जा सके. कृपया फिर से कोशिश करें.",
+      "suggestWords": "कस्टम शब्द में जोड़ें:",
+      "addWord": "\"{{word}}\" को कस्टम शब्द में जोड़ें",
+      "addWordError": "\"{{word}}\" को कस्टम शब्द में नहीं जोड़ा जा सका.",
+      "dismissSuggestions": "सुझाव खारिज करें"
     },
     "debug": {
       "title": "डिबग",

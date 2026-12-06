@@ -718,7 +718,18 @@
       "showMore": "แสดงเพิ่มเติม",
       "showLess": "แสดงน้อยลง",
       "dropTitle": "วางเพื่อถอดเสียง",
-      "dropDescription": "รายการจะแสดงในประวัติ"
+      "dropDescription": "รายการจะแสดงในประวัติ",
+      "edit": "แก้ไขข้อความที่ถอด",
+      "saveEdit": "บันทึก",
+      "cancelEdit": "ยกเลิก",
+      "restoreOriginal": "กู้คืนต้นฉบับ",
+      "edited": "แก้ไขแล้ว",
+      "originalText": "ต้นฉบับ: {{text}}",
+      "editError": "บันทึกการเปลี่ยนแปลงไม่สำเร็จ โปรดลองอีกครั้ง",
+      "suggestWords": "เพิ่มในคำศัพท์กำหนดเอง:",
+      "addWord": "เพิ่ม \"{{word}}\" ในคำศัพท์กำหนดเอง",
+      "addWordError": "เพิ่ม \"{{word}}\" ในคำศัพท์กำหนดเองไม่สำเร็จ",
+      "dismissSuggestions": "ปิดคำแนะนำ"
     },
     "debug": {
       "title": "ดีบัก",

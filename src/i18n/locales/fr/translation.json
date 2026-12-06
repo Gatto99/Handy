@@ -718,7 +718,18 @@
       "showMore": "Afficher plus",
       "showLess": "Afficher moins",
       "dropTitle": "Déposez pour transcrire",
-      "dropDescription": "Il apparaîtra dans l'historique."
+      "dropDescription": "Il apparaîtra dans l'historique.",
+      "edit": "Modifier la transcription",
+      "saveEdit": "Enregistrer",
+      "cancelEdit": "Annuler",
+      "restoreOriginal": "Restaurer l'original",
+      "edited": "Modifiée",
+      "originalText": "Original : {{text}}",
+      "editError": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
+      "suggestWords": "Ajouter aux Mots personnalisés :",
+      "addWord": "Ajouter « {{word}} » aux Mots personnalisés",
+      "addWordError": "Impossible d'ajouter « {{word}} » aux Mots personnalisés.",
+      "dismissSuggestions": "Ignorer les suggestions"
     },
     "debug": {
       "title": "Débogage",

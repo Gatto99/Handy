@@ -718,7 +718,18 @@
       "showMore": "Mostra'n més",
       "showLess": "Mostra'n menys",
       "dropTitle": "Deixa anar per transcriure",
-      "dropDescription": "Apareixerà a l'historial."
+      "dropDescription": "Apareixerà a l'historial.",
+      "edit": "Edita la transcripció",
+      "saveEdit": "Desa",
+      "cancelEdit": "Cancel·la",
+      "restoreOriginal": "Restaura l'original",
+      "edited": "Editada",
+      "originalText": "Original: {{text}}",
+      "editError": "No s'han pogut desar els canvis. Torna-ho a provar.",
+      "suggestWords": "Afegeix a Paraules personalitzades:",
+      "addWord": "Afegeix «{{word}}» a Paraules personalitzades",
+      "addWordError": "No s'ha pogut afegir «{{word}}» a Paraules personalitzades.",
+      "dismissSuggestions": "Descarta els suggeriments"
     },
     "debug": {
       "title": "Depuració",
