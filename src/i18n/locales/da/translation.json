@@ -718,7 +718,18 @@
       "showMore": "Vis mere",
       "showLess": "Vis mindre",
       "dropTitle": "Slip for at transskribere",
-      "dropDescription": "Den vises i historikken."
+      "dropDescription": "Den vises i historikken.",
+      "edit": "Rediger transskription",
+      "saveEdit": "Gem",
+      "cancelEdit": "Annuller",
+      "restoreOriginal": "Gendan original",
+      "edited": "Redigeret",
+      "originalText": "Original: {{text}}",
+      "editError": "Kunne ikke gemme dine ændringer. Prøv igen.",
+      "suggestWords": "Føj til Brugerdefinerede ord:",
+      "addWord": "Føj \"{{word}}\" til Brugerdefinerede ord",
+      "addWordError": "Kunne ikke føje \"{{word}}\" til Brugerdefinerede ord.",
+      "dismissSuggestions": "Afvis forslag"
     },
     "debug": {
       "title": "Fejlfinding",

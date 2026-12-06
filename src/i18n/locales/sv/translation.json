@@ -718,7 +718,18 @@
       "showMore": "Visa mer",
       "showLess": "Visa mindre",
       "dropTitle": "Släpp för att transkribera",
-      "dropDescription": "Den visas i historiken."
+      "dropDescription": "Den visas i historiken.",
+      "edit": "Redigera transkription",
+      "saveEdit": "Spara",
+      "cancelEdit": "Avbryt",
+      "restoreOriginal": "Återställ original",
+      "edited": "Redigerad",
+      "originalText": "Original: {{text}}",
+      "editError": "Det gick inte att spara ändringarna. Försök igen.",
+      "suggestWords": "Lägg till i Anpassade ord:",
+      "addWord": "Lägg till \"{{word}}\" i Anpassade ord",
+      "addWordError": "Det gick inte att lägga till \"{{word}}\" i Anpassade ord.",
+      "dismissSuggestions": "Stäng förslag"
     },
     "debug": {
       "title": "Felsökning",

@@ -788,10 +788,12 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
     Ok((menu, tooltip))
 }
 
+/// The user's own correction wins over post-processing and the raw text.
 fn last_transcript_text(entry: &HistoryEntry) -> &str {
     entry
-        .post_processed_text
+        .edited_text
         .as_deref()
+        .or(entry.post_processed_text.as_deref())
         .unwrap_or(&entry.transcription_text)
 }
 
@@ -1044,6 +1046,7 @@ mod tests {
             source_name: None,
             language: None,
             language_source: None,
+            edited_text: None,
         }
     }
 
@@ -1066,6 +1069,13 @@ mod tests {
     fn uses_post_processed_text_when_available() {
         let entry = build_entry("raw", Some("processed"));
         assert_eq!(last_transcript_text(&entry), "processed");
+    }
+
+    #[test]
+    fn uses_the_users_correction_first() {
+        let mut entry = build_entry("raw", Some("processed"));
+        entry.edited_text = Some("corrected".to_string());
+        assert_eq!(last_transcript_text(&entry), "corrected");
     }
 
     #[test]

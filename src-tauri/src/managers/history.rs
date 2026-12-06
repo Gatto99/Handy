@@ -37,12 +37,12 @@ static MIGRATIONS: &[M] = &[
 
 /// Nullable columns added outside [`MIGRATIONS`]; see
 /// [`HistoryManager::apply_migrations`].
-const ADDED_COLUMNS: &[&str] = &["source_name", "language", "language_source"];
+const ADDED_COLUMNS: &[&str] = &["source_name", "language", "language_source", "edited_text"];
 
 /// Every column a [`HistoryEntry`] is read from.
 const ENTRY_COLUMNS: &str = "id, file_name, timestamp, saved, title, transcription_text, \
     post_processed_text, post_process_prompt, post_process_requested, source_name, language, \
-    language_source";
+    language_source, edited_text";
 
 #[derive(Clone, Debug, Serialize, Deserialize, Type)]
 pub struct PaginatedHistory {
@@ -81,6 +81,9 @@ pub struct HistoryEntry {
     pub language: Option<String>,
     /// How that language was chosen; `None` before it was recorded.
     pub language_source: Option<LanguageSource>,
+    /// The transcription as the user corrected it in History; `None` while
+    /// it is unedited. The original stays in `transcription_text`.
+    pub edited_text: Option<String>,
 }
 
 pub struct HistoryManager {
@@ -272,6 +275,7 @@ impl HistoryManager {
                 .get::<_, Option<String>>("language_source")?
                 .as_deref()
                 .and_then(LanguageSource::parse),
+            edited_text: row.get("edited_text")?,
         })
     }
 
@@ -304,6 +308,7 @@ impl HistoryManager {
             source_name: None,
             language,
             language_source,
+            edited_text: None,
         })?;
 
         self.cleanup_old_entries()?;
@@ -328,6 +333,7 @@ impl HistoryManager {
             source_name: Some(source_name),
             language: None,
             language_source: None,
+            edited_text: None,
         })
     }
 
@@ -381,6 +387,7 @@ impl HistoryManager {
     }
 
     /// Update an existing history entry with new transcription results (used by retry).
+    /// A correction the user made belongs to the old text, so it is dropped.
     pub fn update_transcription(
         &self,
         id: i64,
@@ -397,7 +404,8 @@ impl HistoryManager {
                  post_processed_text = ?2,
                  post_process_prompt = ?3,
                  language = ?4,
-                 language_source = ?5
+                 language_source = ?5,
+                 edited_text = NULL
              WHERE id = ?6",
             params![
                 transcription_text,
@@ -430,6 +438,51 @@ impl HistoryManager {
         }
 
         Ok(entry)
+    }
+
+    /// Save the user's correction of an entry's transcription. Text that is
+    /// blank or matches the original removes the correction.
+    pub fn set_edited_text(&self, id: i64, text: Option<String>) -> Result<HistoryEntry> {
+        let conn = self.get_connection()?;
+        let entry = Self::set_edited_text_with_conn(&conn, id, text)?;
+
+        debug!("Updated the edited text of history entry {}", id);
+
+        if let Err(e) = (HistoryUpdatePayload::Updated {
+            entry: entry.clone(),
+        })
+        .emit(&self.app_handle)
+        {
+            error!("Failed to emit history-updated event: {}", e);
+        }
+
+        Ok(entry)
+    }
+
+    fn set_edited_text_with_conn(
+        conn: &Connection,
+        id: i64,
+        text: Option<String>,
+    ) -> Result<HistoryEntry> {
+        let updated = conn.execute(
+            "UPDATE transcription_history
+             SET edited_text = CASE
+                 WHEN TRIM(COALESCE(?1, '')) = '' OR ?1 = transcription_text THEN NULL
+                 ELSE ?1
+             END
+             WHERE id = ?2",
+            params![text, id],
+        )?;
+
+        if updated == 0 {
+            return Err(anyhow!("History entry {} not found", id));
+        }
+
+        Ok(conn.query_row(
+            &format!("SELECT {ENTRY_COLUMNS} FROM transcription_history WHERE id = ?1"),
+            params![id],
+            Self::map_history_entry,
+        )?)
     }
 
     pub fn cleanup_old_entries(&self) -> Result<()> {
@@ -750,7 +803,8 @@ mod tests {
                 post_process_requested BOOLEAN NOT NULL DEFAULT 0,
                 source_name TEXT,
                 language TEXT,
-                language_source TEXT
+                language_source TEXT,
+                edited_text TEXT
             );",
         )
         .expect("create transcription_history table");
@@ -894,5 +948,39 @@ mod tests {
             .expect("completed entry exists");
 
         assert_eq!(entry.transcription_text, "dictated");
+    }
+
+    #[test]
+    fn edited_text_is_saved_and_cleared() {
+        let conn = setup_conn();
+        insert_entry(&conn, 100, "I use cloud code", None);
+        let id = conn.last_insert_rowid();
+
+        let edited = HistoryManager::set_edited_text_with_conn(
+            &conn,
+            id,
+            Some("I use Claude Code".to_string()),
+        )
+        .expect("save edit");
+        assert_eq!(edited.edited_text.as_deref(), Some("I use Claude Code"));
+        assert_eq!(edited.transcription_text, "I use cloud code");
+
+        for reset in [
+            None,
+            Some("   ".to_string()),
+            Some("I use cloud code".to_string()),
+        ] {
+            HistoryManager::set_edited_text_with_conn(&conn, id, Some("x".to_string()))
+                .expect("save edit");
+            let entry =
+                HistoryManager::set_edited_text_with_conn(&conn, id, reset).expect("reset edit");
+            assert_eq!(entry.edited_text, None);
+        }
+    }
+
+    #[test]
+    fn editing_a_missing_entry_fails() {
+        let conn = setup_conn();
+        assert!(HistoryManager::set_edited_text_with_conn(&conn, 42, Some("x".into())).is_err());
     }
 }

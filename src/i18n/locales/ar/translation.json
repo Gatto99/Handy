@@ -718,7 +718,18 @@
       "showMore": "عرض المزيد",
       "showLess": "عرض أقل",
       "dropTitle": "أفلت الملف لنسخه",
-      "dropDescription": "سيظهر في السجل."
+      "dropDescription": "سيظهر في السجل.",
+      "edit": "تعديل التفريغ",
+      "saveEdit": "حفظ",
+      "cancelEdit": "إلغاء",
+      "restoreOriginal": "استعادة الأصل",
+      "edited": "معدّل",
+      "originalText": "الأصل: {{text}}",
+      "editError": "تعذر حفظ التغييرات. يرجى المحاولة مرة أخرى.",
+      "suggestWords": "إضافة إلى كلمات مخصصة:",
+      "addWord": "إضافة \"{{word}}\" إلى كلمات مخصصة",
+      "addWordError": "تعذرت إضافة \"{{word}}\" إلى كلمات مخصصة.",
+      "dismissSuggestions": "تجاهل الاقتراحات"
     },
     "debug": {
       "title": "تصحيح الأخطاء",

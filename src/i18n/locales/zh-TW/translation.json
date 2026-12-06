@@ -718,7 +718,18 @@
       "showMore": "顯示更多",
       "showLess": "收合",
       "dropTitle": "拖放到此處進行轉錄",
-      "dropDescription": "它會出現在歷史記錄中。"
+      "dropDescription": "它會出現在歷史記錄中。",
+      "edit": "編輯轉錄",
+      "saveEdit": "儲存",
+      "cancelEdit": "取消",
+      "restoreOriginal": "還原原文",
+      "edited": "已編輯",
+      "originalText": "原文：{{text}}",
+      "editError": "無法儲存變更，請再試一次。",
+      "suggestWords": "新增到自訂詞彙：",
+      "addWord": "將「{{word}}」新增到自訂詞彙",
+      "addWordError": "無法將「{{word}}」新增到自訂詞彙。",
+      "dismissSuggestions": "略過建議"
     },
     "debug": {
       "title": "偵錯",

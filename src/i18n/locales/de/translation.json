@@ -718,7 +718,18 @@
       "showMore": "Mehr anzeigen",
       "showLess": "Weniger anzeigen",
       "dropTitle": "Zum Transkribieren ablegen",
-      "dropDescription": "Es erscheint im Verlauf."
+      "dropDescription": "Es erscheint im Verlauf.",
+      "edit": "Transkription bearbeiten",
+      "saveEdit": "Speichern",
+      "cancelEdit": "Abbrechen",
+      "restoreOriginal": "Original wiederherstellen",
+      "edited": "Bearbeitet",
+      "originalText": "Original: {{text}}",
+      "editError": "Änderungen konnten nicht gespeichert werden. Bitte erneut versuchen.",
+      "suggestWords": "Zu Benutzerdefinierte Wörter hinzufügen:",
+      "addWord": "„{{word}}“ zu Benutzerdefinierte Wörter hinzufügen",
+      "addWordError": "„{{word}}“ konnte nicht zu Benutzerdefinierte Wörter hinzugefügt werden.",
+      "dismissSuggestions": "Vorschläge ausblenden"
     },
     "debug": {
       "title": "Debug",

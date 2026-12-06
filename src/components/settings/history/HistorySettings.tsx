@@ -13,6 +13,8 @@ import {
   FileAudio,
   FilePlus,
   FolderOpen,
+  Pencil,
+  Plus,
   RotateCcw,
   Star,
   Trash2,
@@ -27,6 +29,9 @@ import {
   type HistoryUpdatePayload,
 } from "@/bindings";
 import { useOsType } from "@/hooks/useOsType";
+import { useSettings } from "@/hooks/useSettings";
+import { suggestDictionaryWords } from "@/lib/dictionarySuggestions";
+import { isComposingKeyEvent } from "@/lib/utils/keyboard";
 import {
   useTranscriptionJobsStore,
   type ActiveJobStatus,
@@ -34,6 +39,7 @@ import {
 import { formatDateTime } from "@/utils/dateFormat";
 import { AudioPlayer, AudioPlayerGroup } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
+import { Textarea } from "../../ui/Textarea";
 import { copyToClipboard } from "./clipboard";
 import {
   pickAndTranscribeFiles,
@@ -129,6 +135,8 @@ export const HistorySettings: React.FC = () => {
   const osType = useOsType();
   const jobs = useTranscriptionJobsStore((state) => state.jobs);
   const reads = useFileReadsStore((state) => state.reads);
+  const { getSetting, updateSetting } = useSettings();
+  const customWords = getSetting("custom_words") ?? [];
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
@@ -283,6 +291,40 @@ export const HistorySettings: React.FC = () => {
     }
   };
 
+  // Saves the correction and returns the words worth offering for Custom
+  // Words, or null if it couldn't be saved.
+  const saveEditedText = async (
+    entry: HistoryEntry,
+    text: string | null,
+  ): Promise<string[] | null> => {
+    try {
+      const result = await commands.updateHistoryEntryText(entry.id, text);
+      if (result.status !== "ok") {
+        throw new Error(String(result.error));
+      }
+      const saved = result.data;
+      setEntries((prev) => prev.map((e) => (e.id === saved.id ? saved : e)));
+      return saved.edited_text === null
+        ? []
+        : suggestDictionaryWords(
+            saved.transcription_text,
+            saved.edited_text,
+            customWords,
+          );
+    } catch (error) {
+      console.error("Failed to save the edited transcription:", error);
+      notify({ title: t("settings.history.editError") });
+      return null;
+    }
+  };
+
+  const addCustomWord = async (word: string) => {
+    if (customWords.some((w) => w.toLowerCase() === word.toLowerCase())) {
+      return;
+    }
+    await updateSetting("custom_words", [...customWords, word]);
+  };
+
   const transcribeFile = async () => {
     try {
       await pickAndTranscribeFiles();
@@ -331,7 +373,11 @@ export const HistorySettings: React.FC = () => {
                 entry={entry}
                 job={jobs[entry.id]}
                 onToggleSaved={() => toggleSaved(entry.id)}
-                onCopyText={() => copyToClipboard(entry.transcription_text)}
+                onCopyText={() =>
+                  copyToClipboard(entry.edited_text ?? entry.transcription_text)
+                }
+                onSaveEdit={(text) => saveEditedText(entry, text)}
+                onAddCustomWord={addCustomWord}
                 getAudioUrl={getAudioUrl}
                 deleteAudio={deleteAudioEntry}
                 retryTranscription={commands.retryHistoryEntryTranscription}
@@ -381,6 +427,8 @@ interface HistoryEntryProps {
   job?: ActiveJobStatus;
   onToggleSaved: () => void;
   onCopyText: () => Promise<boolean>;
+  onSaveEdit: (text: string | null) => Promise<string[] | null>;
+  onAddCustomWord: (word: string) => Promise<void>;
   getAudioUrl: (fileName: string) => Promise<string | null>;
   deleteAudio: (id: number) => Promise<void>;
   retryTranscription: (id: number) => Promise<void>;
@@ -392,6 +440,8 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   job,
   onToggleSaved,
   onCopyText,
+  onSaveEdit,
+  onAddCustomWord,
   getAudioUrl,
   deleteAudio,
   retryTranscription,
@@ -404,6 +454,11 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const textRef = useRef<HTMLParagraphElement>(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
+  // Words from the last correction, offered for Custom Words.
+  const [suggestions, setSuggestions] = useState<string[]>([]);
 
   // Queued or being transcribed in the background.
   const retrying = job !== undefined;
@@ -411,7 +466,16 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
     if (!retrying) setCancelling(false);
   }, [retrying]);
   const hasTranscription = entry.transcription_text.trim().length > 0;
-  const folded = hasTranscription && !retrying && !expanded;
+  const shownText = entry.edited_text ?? entry.transcription_text;
+  const isEdited = entry.edited_text !== null;
+  // A new transcription replaces the text being corrected.
+  useEffect(() => {
+    if (retrying) {
+      setEditing(false);
+      setSuggestions([]);
+    }
+  }, [retrying]);
+  const folded = hasTranscription && !retrying && !editing && !expanded;
 
   // Offer "Show more" only when the folded text is actually cut off.
   useLayoutEffect(() => {
@@ -422,7 +486,7 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [folded, entry.transcription_text]);
+  }, [folded, shownText]);
 
   const handleLoadAudio = useCallback(
     () => getAudioUrl(entry.file_name),
@@ -442,6 +506,42 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
 
     setShowCopied(true);
     setTimeout(() => setShowCopied(false), 2000);
+  };
+
+  const startEditing = () => {
+    setDraft(shownText);
+    setSuggestions([]);
+    setEditing(true);
+  };
+
+  const saveEdit = async (text: string | null) => {
+    setSavingEdit(true);
+    const found = await onSaveEdit(text);
+    setSavingEdit(false);
+    if (found === null) return;
+    setEditing(false);
+    setSuggestions(found);
+  };
+
+  const handleEditKeyDown = (e: React.KeyboardEvent) => {
+    if (isComposingKeyEvent(e.nativeEvent)) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setEditing(false);
+    } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      void saveEdit(draft);
+    }
+  };
+
+  const addSuggestion = async (word: string) => {
+    setSuggestions((prev) => prev.filter((w) => w !== word));
+    try {
+      await onAddCustomWord(word);
+    } catch (error) {
+      console.error("Failed to add the word to Custom Words:", error);
+      notify({ title: t("settings.history.addWordError", { word }) });
+    }
   };
 
   const handleDeleteEntry = async () => {
@@ -478,6 +578,16 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
               <span className="truncate">{entry.source_name}</span>
             </span>
           )}
+          {isEdited && !retrying && (
+            <span
+              className="text-xs text-ink-3 shrink-0"
+              title={t("settings.history.originalText", {
+                text: entry.transcription_text,
+              })}
+            >
+              {t("settings.history.edited")}
+            </span>
+          )}
         </div>
         <div className="flex items-center shrink-0">
           <IconButton
@@ -490,6 +600,13 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
             ) : (
               <Copy width={16} height={16} />
             )}
+          </IconButton>
+          <IconButton
+            onClick={startEditing}
+            disabled={!hasTranscription || retrying || editing}
+            title={t("settings.history.edit")}
+          >
+            <Pencil width={16} height={16} />
           </IconButton>
           <IconButton
             onClick={onToggleSaved}
@@ -534,51 +651,116 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
         </div>
       </div>
 
-      <div className="flex flex-col items-start gap-1 pb-2">
-        <p
-          ref={textRef}
-          className={`italic text-sm w-full ${
-            retrying
-              ? ""
-              : hasTranscription
-                ? "text-text select-text cursor-text whitespace-pre-wrap break-words"
-                : "text-ink-3"
-          }`}
-          style={
-            retrying
-              ? TRANSCRIBE_PULSE
-              : folded
-                ? {
-                    display: "-webkit-box",
-                    WebkitLineClamp: FOLDED_LINES,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                  }
-                : undefined
-          }
-        >
-          {retrying && <TranscribePulseKeyframes />}
-          {retrying
-            ? progressText
-            : hasTranscription
-              ? entry.transcription_text
-              : entry.source_name
-                ? // Cancelled, interrupted by a quit, or failed.
-                  t("settings.history.notTranscribed")
-                : t("settings.history.transcriptionFailed")}
-        </p>
-        {hasTranscription && !retrying && (expanded || overflows) && (
-          <button
-            type="button"
-            onClick={() => setExpanded(!expanded)}
-            className="text-xs font-medium text-ink-3 hover:text-logo-primary cursor-pointer"
+      {editing ? (
+        <div className="flex flex-col gap-2 pb-2">
+          <Textarea
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={handleEditKeyDown}
+            aria-label={t("settings.history.edit")}
+            className="w-full font-normal!"
+            disabled={savingEdit}
+            autoFocus
+          />
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              onClick={() => void saveEdit(draft)}
+              disabled={savingEdit || draft.trim().length === 0}
+            >
+              {t("settings.history.saveEdit")}
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => setEditing(false)}
+              disabled={savingEdit}
+            >
+              {t("settings.history.cancelEdit")}
+            </Button>
+            {isEdited && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => void saveEdit(null)}
+                disabled={savingEdit}
+              >
+                {t("settings.history.restoreOriginal")}
+              </Button>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col items-start gap-1 pb-2">
+          <p
+            ref={textRef}
+            className={`italic text-sm w-full ${
+              retrying
+                ? ""
+                : hasTranscription
+                  ? "text-text select-text cursor-text whitespace-pre-wrap break-words"
+                  : "text-ink-3"
+            }`}
+            style={
+              retrying
+                ? TRANSCRIBE_PULSE
+                : folded
+                  ? {
+                      display: "-webkit-box",
+                      WebkitLineClamp: FOLDED_LINES,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }
+                  : undefined
+            }
           >
-            {expanded
-              ? t("settings.history.showLess")
-              : t("settings.history.showMore")}
-          </button>
-        )}
-      </div>
+            {retrying && <TranscribePulseKeyframes />}
+            {retrying
+              ? progressText
+              : hasTranscription
+                ? shownText
+                : entry.source_name
+                  ? // Cancelled, interrupted by a quit, or failed.
+                    t("settings.history.notTranscribed")
+                  : t("settings.history.transcriptionFailed")}
+          </p>
+          {hasTranscription && !retrying && (expanded || overflows) && (
+            <button
+              type="button"
+              onClick={() => setExpanded(!expanded)}
+              className="text-xs font-medium text-ink-3 hover:text-logo-primary cursor-pointer"
+            >
+              {expanded
+                ? t("settings.history.showLess")
+                : t("settings.history.showMore")}
+            </button>
+          )}
+          {suggestions.length > 0 && !retrying && (
+            <div className="flex flex-wrap items-center gap-2 pt-2 text-xs text-ink-3">
+              <span>{t("settings.history.suggestWords")}</span>
+              {suggestions.map((word) => (
+                <Button
+                  key={word}
+                  size="sm"
+                  variant="secondary"
+                  className="flex items-center gap-1"
+                  onClick={() => void addSuggestion(word)}
+                  title={t("settings.history.addWord", { word })}
+                >
+                  <Plus width={12} height={12} />
+                  <span>{word}</span>
+                </Button>
+              ))}
+              <IconButton
+                onClick={() => setSuggestions([])}
+                title={t("settings.history.dismissSuggestions")}
+              >
+                <X width={14} height={14} />
+              </IconButton>
+            </div>
+          )}
+        </div>
+      )}
 
       <AudioPlayer onLoadRequest={handleLoadAudio} className="w-full" />
     </div>

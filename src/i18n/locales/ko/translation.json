@@ -718,7 +718,18 @@
       "showMore": "더 보기",
       "showLess": "간략히 보기",
       "dropTitle": "놓아서 받아쓰기",
-      "dropDescription": "기록에 표시됩니다."
+      "dropDescription": "기록에 표시됩니다.",
+      "edit": "전사 편집",
+      "saveEdit": "저장",
+      "cancelEdit": "취소",
+      "restoreOriginal": "원본 복원",
+      "edited": "편집됨",
+      "originalText": "원본: {{text}}",
+      "editError": "변경 사항을 저장하지 못했습니다. 다시 시도해 주세요.",
+      "suggestWords": "사용자 정의 단어에 추가:",
+      "addWord": "\"{{word}}\"을(를) 사용자 정의 단어에 추가",
+      "addWordError": "\"{{word}}\"을(를) 사용자 정의 단어에 추가하지 못했습니다.",
+      "dismissSuggestions": "제안 닫기"
     },
     "debug": {
       "title": "디버그",

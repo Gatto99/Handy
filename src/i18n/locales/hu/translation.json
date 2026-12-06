@@ -718,7 +718,18 @@
       "showMore": "Több megjelenítése",
       "showLess": "Kevesebb megjelenítése",
       "dropTitle": "Engedd el az átíráshoz",
-      "dropDescription": "Megjelenik az Előzményekben."
+      "dropDescription": "Megjelenik az Előzményekben.",
+      "edit": "Átirat szerkesztése",
+      "saveEdit": "Mentés",
+      "cancelEdit": "Mégse",
+      "restoreOriginal": "Eredeti visszaállítása",
+      "edited": "Szerkesztve",
+      "originalText": "Eredeti: {{text}}",
+      "editError": "A módosítások mentése sikertelen. Próbálja újra.",
+      "suggestWords": "Hozzáadás: Egyéni szavak:",
+      "addWord": "„{{word}}” hozzáadása: Egyéni szavak",
+      "addWordError": "„{{word}}” hozzáadása sikertelen: Egyéni szavak.",
+      "dismissSuggestions": "Javaslatok elvetése"
     },
     "debug": {
       "title": "Hibakeresés",

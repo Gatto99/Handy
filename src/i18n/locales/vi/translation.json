@@ -718,7 +718,18 @@
       "showMore": "Xem thêm",
       "showLess": "Thu gọn",
       "dropTitle": "Thả để chép lời",
-      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử."
+      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử.",
+      "edit": "Chỉnh sửa bản ghi",
+      "saveEdit": "Lưu",
+      "cancelEdit": "Hủy",
+      "restoreOriginal": "Khôi phục bản gốc",
+      "edited": "Đã chỉnh sửa",
+      "originalText": "Bản gốc: {{text}}",
+      "editError": "Không thể lưu thay đổi. Vui lòng thử lại.",
+      "suggestWords": "Thêm vào Từ tùy chỉnh:",
+      "addWord": "Thêm \"{{word}}\" vào Từ tùy chỉnh",
+      "addWordError": "Không thể thêm \"{{word}}\" vào Từ tùy chỉnh.",
+      "dismissSuggestions": "Bỏ qua gợi ý"
     },
     "debug": {
       "title": "Gỡ lỗi",

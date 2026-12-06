@@ -718,7 +718,18 @@
       "showMore": "Mostra di più",
       "showLess": "Mostra di meno",
       "dropTitle": "Rilascia per trascrivere",
-      "dropDescription": "Comparirà nella cronologia."
+      "dropDescription": "Comparirà nella cronologia.",
+      "edit": "Modifica trascrizione",
+      "saveEdit": "Salva",
+      "cancelEdit": "Annulla",
+      "restoreOriginal": "Ripristina originale",
+      "edited": "Modificata",
+      "originalText": "Originale: {{text}}",
+      "editError": "Impossibile salvare le modifiche. Riprova.",
+      "suggestWords": "Aggiungi a Parole personalizzate:",
+      "addWord": "Aggiungi \"{{word}}\" a Parole personalizzate",
+      "addWordError": "Impossibile aggiungere \"{{word}}\" a Parole personalizzate.",
+      "dismissSuggestions": "Ignora suggerimenti"
     },
     "debug": {
       "title": "Debug",

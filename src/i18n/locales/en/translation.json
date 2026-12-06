@@ -718,7 +718,18 @@
       "showMore": "Show more",
       "showLess": "Show less",
       "dropTitle": "Drop to transcribe",
-      "dropDescription": "It'll show up in History."
+      "dropDescription": "It'll show up in History.",
+      "edit": "Edit transcription",
+      "saveEdit": "Save",
+      "cancelEdit": "Cancel",
+      "restoreOriginal": "Restore original",
+      "edited": "Edited",
+      "originalText": "Original: {{text}}",
+      "editError": "Couldn't save your changes. Please try again.",
+      "suggestWords": "Add to Custom Words:",
+      "addWord": "Add \"{{word}}\" to Custom Words",
+      "addWordError": "Couldn't add \"{{word}}\" to Custom Words.",
+      "dismissSuggestions": "Dismiss suggestions"
     },
     "debug": {
       "title": "Debug",

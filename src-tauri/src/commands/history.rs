@@ -61,6 +61,20 @@ pub async fn delete_history_entry(
         .map_err(|e| e.to_string())
 }
 
+/// Saves the user's correction of an entry's transcription; `None`, blank
+/// text or the original text restores the original.
+#[tauri::command]
+#[specta::specta]
+pub fn update_history_entry_text(
+    history_manager: State<'_, Arc<HistoryManager>>,
+    id: i64,
+    text: Option<String>,
+) -> Result<HistoryEntry, String> {
+    history_manager
+        .set_edited_text(id, text)
+        .map_err(|e| e.to_string())
+}
+
 /// Queues the entry to be transcribed again with the current model. Its
 /// progress and outcome arrive as `TranscriptionJob` events.
 #[tauri::command]
